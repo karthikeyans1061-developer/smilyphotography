@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smily Photography - Premium Wedding Photography & Cinematic Videography in Madurai, Tamil Nadu. Capturing every beautiful moment with elegance and artistry.">
+    <meta name="keywords" content="wedding photography, wedding videography, Madurai photographer, Tamil Nadu, pre-wedding shoot, engagement photography, birthday photography, drone photography">
+    <meta name="author" content="Smily Photography">
+    <meta property="og:title" content="Smily Photography – Capturing Every Beautiful Moment">
+    <meta property="og:description" content="Premium Wedding Photography & Cinematic Videography in Madurai, Tamil Nadu.">
+    <meta property="og:type" content="website">
+    <title>Smily Photography | Premium Wedding Photography & Videography – Madurai</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/gallery2.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ============================================================
+     SCROLL PROGRESS BAR
+     ============================================================ -->
+<div id="scroll-progress"></div>
+
+<!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+<div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">📷 Smily Photography</div>
+    <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+    </div>
+</div>
+
+<!-- ============================================================
+     LIGHTBOX
+     ============================================================ -->
+<div id="lightbox-overlay" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+    <button class="lightbox-nav lightbox-prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+    <img src="" alt="Gallery image" class="lightbox-img" loading="lazy">
+    <button class="lightbox-nav lightbox-next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- ============================================================
+     BOOKING MODAL
+     ============================================================ -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 1rem; overflow: hidden; border: 1px solid rgba(200,155,60,0.2);">
+            <div class="modal-header" style="background: var(--dark); border-bottom: 1px solid rgba(200,155,60,0.2); padding: 1.5rem 2rem;">
+                <h5 class="modal-title" id="bookingModalLabel" style="font-family: var(--font-display); color: var(--gold); font-size: 1.4rem;">
+                    <i class="fas fa-calendar-heart me-2"></i>Book Your Event
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="padding: 2rem; background: #fff;">
+                <form id="booking-modal-form">
+                    <div class="form-group">
+                        <label class="form-label-custom">Your Name *</label>
+                        <input type="text" class="form-control-custom" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="form-label-custom">Phone *</label>
+                                <input type="tel" class="form-control-custom" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="form-label-custom">Event Date *</label>
+                                <input type="date" class="form-control-custom" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-custom">Package</label>
+                        <select id="modal-package" class="form-control-custom">
+                            <option value="">Select Package</option>
+                            <option value="silver">Silver – ₹25,000</option>
+                            <option value="gold">Gold – ₹50,000</option>
+                            <option value="platinum">Platinum – ₹90,000</option>
+                            <option value="custom">Custom Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-custom">Message</label>
+                        <textarea class="form-control-custom" rows="3" placeholder="Tell us about your event..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-gold w-100 justify-content-center mt-2">
+                        <i class="fas fa-paper-plane"></i> Send Booking Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="main-navbar" class="navbar navbar-expand-lg" role="navigation" aria-label="Main navigation">
+    <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand navbar-brand-logo" href="index.html" aria-label="Smily Photography Home">
+            <i class="fas fa-camera-retro" style="color: var(--gold);"></i>
+            <div>
+                Smily Photography
+                <span>Wedding & Events</span>
+            </div>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Nav Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item"><a class="nav-link-custom active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="packages.html">Packages</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="#testimonials">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 navbar-buttons">
+                <a href="tel:+919876543210" class="nav-link btn-call">
+                    <i class="fas fa-phone me-1"></i> Call Now
+                </a>
+                <a href="#" class="nav-link btn-book-nav" data-open-booking data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    <i class="fas fa-calendar-check me-1"></i> Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section id="hero" aria-label="Hero Section">
+    <!-- Background Slider -->
+    <div class="hero-slider-container">
+        <div class="hero-slide" style="background-image: url('images/hero1.jpg');" role="img" aria-label="Wedding ceremony photo 1"></div>
+        <div class="hero-slide" style="background-image: url('images/hero2.jpg');" role="img" aria-label="Wedding ceremony photo 2"></div>
+        <div class="hero-slide" style="background-image: url('images/hero3.jpg');" role="img" aria-label="Pre-wedding photoshoot"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <!-- Content -->
+    <div class="hero-content">
+        <div>
+            <div class="hero-badge">✦ Madurai's Premium Studio ✦</div>
+            <h1 class="hero-title">
+                <span>Smily</span> Photography
+            </h1>
+            <p class="hero-subtitle">Wedding Photography & Cinematic Videography</p>
+            <p class="hero-tagline">"We Capture Memories That Last Forever"</p>
+            <div class="hero-buttons">
+                <a href="gallery.html" class="btn-gold">
+                    <i class="fas fa-images"></i> View Gallery
+                </a>
+                <a href="#" class="btn-outline-gold" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    <i class="fas fa-calendar-heart"></i> Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero-scroll-indicator" aria-hidden="true">
+        <div class="scroll-mouse"></div>
+        <span>Scroll</span>
+    </div>
+
+    <!-- Slider Dots -->
+    <div class="hero-dots" role="tablist" aria-label="Hero slide navigation">
+        <button class="hero-dot" role="tab" aria-label="Slide 1"></button>
+        <button class="hero-dot" role="tab" aria-label="Slide 2"></button>
+        <button class="hero-dot" role="tab" aria-label="Slide 3"></button>
+    </div>
+</section>
+
+<!-- ============================================================
+     ABOUT SECTION
+     ============================================================ -->
+<section id="about" aria-labelledby="about-title">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <!-- Image -->
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="about-img-wrapper">
+                    <div class="about-frame"></div>
+                    <img src="images/photographer.jpg" alt="Professional photographer at Smily Photography" class="about-img-main" loading="lazy">
+                    <div class="about-img-badge">
+                        <span class="years">10+</span>
+                        <span class="years-text">Years of<br>Excellence</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="col-lg-7" data-aos="fade-left" data-aos-delay="100">
+                <span class="section-badge">✦ Who We Are</span>
+                <h2 class="section-title" id="about-title">
+                    About <span>Smily Photography</span>
+                </h2>
+                <div class="section-divider">
+                    <div class="line"></div>
+                    <div class="diamond"></div>
+                    <div class="line"></div>
+                </div>
+                <p class="section-desc mb-3">
+                    Welcome to Smily Photography — Madurai's most trusted and award-winning wedding photography studio. With over a decade of experience, we craft cinematic memories that you'll cherish forever.
+                </p>
+                <p class="section-desc">
+                    Our passionate team of professional photographers and videographers specialize in capturing the raw emotions, timeless moments, and beautiful stories of your most precious life events.
+                </p>
+
+                <ul class="services-list mt-3">
+                    <li><i class="fas fa-diamond"></i> Professional Wedding Photography</li>
+                    <li><i class="fas fa-diamond"></i> Cinematic Wedding Films</li>
+                    <li><i class="fas fa-diamond"></i> Pre-Wedding Shoots</li>
+                    <li><i class="fas fa-diamond"></i> Engagement Sessions</li>
+                    <li><i class="fas fa-diamond"></i> Baby & Maternity Shoots</li>
+                    <li><i class="fas fa-diamond"></i> Birthday Celebrations</li>
+                    <li><i class="fas fa-diamond"></i> Puberty Ceremony</li>
+                    <li><i class="fas fa-diamond"></i> Corporate Events</li>
+                    <li><i class="fas fa-diamond"></i> Drone Photography</li>
+                    <li><i class="fas fa-diamond"></i> Live Streaming</li>
+                </ul>
+
+                <div class="d-flex gap-3 flex-wrap mt-4">
+                    <a href="about.html" class="btn-gold">
+                        <i class="fas fa-arrow-right"></i> Read More
+                    </a>
+                    <a href="contact.html" class="btn-outline-gold" style="color: var(--dark); border-color: var(--gold);">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Counters -->
+        <div class="counter-grid" data-aos="fade-up" data-aos-delay="200">
+            <div class="counter-card">
+                <div class="counter-number">
+                    <span data-count="500" data-suffix="+">0+</span>
+                </div>
+                <div class="counter-label">Happy Couples</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number">
+                    <span data-count="1200" data-suffix="+">0+</span>
+                </div>
+                <div class="counter-label">Events Completed</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number">
+                    <span data-count="10" data-suffix="+">0+</span>
+                </div>
+                <div class="counter-label">Years Experience</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number">
+                    <span data-count="100" data-suffix="%">0%</span>
+                </div>
+                <div class="counter-label">Happy Clients</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SERVICES SECTION
+     ============================================================ -->
+<section id="services" aria-labelledby="services-title">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ What We Offer</span>
+            <h2 class="section-title" id="services-title">Our <span>Photography Services</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <p class="section-desc mx-auto" style="color: rgba(255,255,255,0.6);">
+                From intimate moments to grand celebrations — we cover every occasion with passion, precision, and creativity.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Service Cards -->
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-rings-wedding"></i></div>
+                    <h3 class="service-title">Wedding Photography</h3>
+                    <p class="service-desc">Timeless wedding moments captured with artistic elegance.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-film"></i></div>
+                    <h3 class="service-title">Wedding Videography</h3>
+                    <p class="service-desc">Cinematic wedding films that tell your love story beautifully.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heart"></i></div>
+                    <h3 class="service-title">Pre-Wedding Shoot</h3>
+                    <p class="service-desc">Romantic outdoor shoots capturing your love story.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-gem"></i></div>
+                    <h3 class="service-title">Engagement Photography</h3>
+                    <p class="service-desc">Celebrating your special engagement with beautiful photos.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-baby"></i></div>
+                    <h3 class="service-title">Maternity Shoot</h3>
+                    <p class="service-desc">Celebrating the beautiful journey of motherhood.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <h3 class="service-title">Baby Shoot</h3>
+                    <p class="service-desc">Precious newborn and baby milestone moments captured forever.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-birthday-cake"></i></div>
+                    <h3 class="service-title">Birthday Events</h3>
+                    <p class="service-desc">Making every birthday celebration a memorable photo story.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-house-chimney-heart"></i></div>
+                    <h3 class="service-title">House Warming</h3>
+                    <p class="service-desc">Capturing the joy of your new home celebrations.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-star-and-crescent"></i></div>
+                    <h3 class="service-title">Puberty Ceremony</h3>
+                    <p class="service-desc">Traditional ceremony photography with grace and warmth.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-helicopter"></i></div>
+                    <h3 class="service-title">Drone Photography</h3>
+                    <p class="service-desc">Stunning aerial shots giving a unique bird's-eye perspective.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-book-open"></i></div>
+                    <h3 class="service-title">Album Design</h3>
+                    <p class="service-desc">Premium handcrafted photo albums and digital albums.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-broadcast-tower"></i></div>
+                    <h3 class="service-title">Live Streaming</h3>
+                    <p class="service-desc">Professional live event streaming for distant family members.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     GALLERY SECTION (Preview)
+     ============================================================ -->
+<section id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Our Work</span>
+            <h2 class="section-title" id="gallery-title">Photography <span>Gallery</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <p class="section-desc mx-auto">
+                A curated collection of our finest work — each frame tells a unique story of love, joy and celebration.
+            </p>
+        </div>
+
+        <!-- Filter -->
+        <div class="gallery-filter mb-4" data-aos="fade-up" data-aos-delay="100">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="wedding">Wedding</button>
+            <button class="filter-btn" data-filter="engagement">Engagement</button>
+            <button class="filter-btn" data-filter="reception">Reception</button>
+            <button class="filter-btn" data-filter="baby">Baby Shoot</button>
+            <button class="filter-btn" data-filter="birthday">Birthday</button>
+            <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" data-aos="fade-up" data-aos-delay="150">
+
+            <!-- Real images -->
+            <div class="gallery-item" data-category="wedding">
+                <img src="images/gallery1.jpg" alt="Wedding ceremony – garland exchange" data-lightbox data-src="images/gallery1.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <span class="gallery-item-label">Wedding Ceremony</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="wedding" style="margin-top: 1.5rem;">
+                <img src="images/gallery2.jpg" alt="Bridal portrait – close up" data-lightbox data-src="images/gallery2.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <span class="gallery-item-label">Bridal Portrait</span>
+                </div>
+            </div>
+
+            <!-- Gradient placeholder items -->
+            <div class="gallery-placeholder" data-category="outdoor">
+                <div class="gallery-placeholder-inner" style="background: linear-gradient(135deg, #C89B3C 0%, #8B5E3C 100%); height: 220px; border-radius: 8px; position:relative; overflow:hidden;">
+                    <i class="fas fa-camera" style="font-size: 2.5rem; position:absolute;"></i>
+                    <span style="position:absolute; bottom:1rem; left:1rem; font-size:0.85rem; font-weight:600;">Pre-Wedding Shoot</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius: 8px;">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="engagement">
+                <div class="gallery-placeholder-inner" style="background: linear-gradient(135deg, #E11D48 0%, #9F1239 100%); height: 280px; border-radius: 8px; position:relative; overflow:hidden; margin-top: 0.5rem;">
+                    <i class="fas fa-gem" style="font-size: 2.5rem; position:absolute; color:rgba(255,255,255,0.9);"></i>
+                    <span style="position:absolute; bottom:1rem; left:1rem; font-size:0.85rem; font-weight:600;">Engagement</span>
+                </div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="baby" style="margin-top: 0.5rem;">
+                <div class="gallery-placeholder-inner" style="background: linear-gradient(135deg, #F9A8D4 0%, #EC4899 100%); height: 200px; border-radius: 8px; position:relative; overflow:hidden;">
+                    <i class="fas fa-baby" style="font-size: 2.5rem; position:absolute; color:rgba(255,255,255,0.9);"></i>
+                    <span style="position:absolute; bottom:1rem; left:1rem; font-size:0.85rem; font-weight:600; color:#fff;">Baby Shoot</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="outdoor">
+                <img src="images/hero3.jpg" alt="Outdoor pre-wedding shoot" data-lightbox data-src="images/hero3.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <span class="gallery-item-label">Pre-Wedding Shoot</span>
+                </div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="birthday">
+                <div class="gallery-placeholder-inner" style="background: linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%); height: 230px; border-radius: 8px; position:relative; overflow:hidden;">
+                    <i class="fas fa-birthday-cake" style="font-size: 2.5rem; position:absolute; color:rgba(255,255,255,0.9);"></i>
+                    <span style="position:absolute; bottom:1rem; left:1rem; font-size:0.85rem; font-weight:600;">Birthday Party</span>
+                </div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="reception">
+                <div class="gallery-placeholder-inner" style="background: linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%); height: 260px; border-radius: 8px; position:relative; overflow:hidden; margin-top: 1rem;">
+                    <i class="fas fa-champagne-glasses" style="font-size: 2.5rem; position:absolute; color:rgba(255,255,255,0.9);"></i>
+                    <span style="position:absolute; bottom:1rem; left:1rem; font-size:0.85rem; font-weight:600;">Reception Night</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="wedding" style="margin-top: 0.5rem;">
+                <img src="images/hero1.jpg" alt="Grand wedding hall" data-lightbox data-src="images/hero1.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <span class="gallery-item-label">Grand Wedding</span>
+                </div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="outdoor">
+                <div class="gallery-placeholder-inner" style="background: linear-gradient(135deg, #059669 0%, #064E3B 100%); height: 190px; border-radius: 8px; position:relative; overflow:hidden;">
+                    <i class="fas fa-helicopter" style="font-size: 2.5rem; position:absolute; color:rgba(255,255,255,0.9);"></i>
+                    <span style="position:absolute; bottom:1rem; left:1rem; font-size:0.85rem; font-weight:600;">Drone Shot</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- View More -->
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="200">
+            <a href="gallery.html" class="btn-gold">
+                <i class="fas fa-images me-2"></i> View Full Gallery
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     PACKAGES SECTION
+     ============================================================ -->
+<section id="packages" aria-labelledby="packages-title">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Our Pricing</span>
+            <h2 class="section-title" id="packages-title">Premium <span>Photography Packages</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <p class="section-desc mx-auto">
+                Transparent, affordable packages crafted to deliver the finest photography experience. No hidden costs.
+            </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch justify-content-center">
+
+            <!-- Silver Package -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="pkg-card">
+                    <div class="pkg-header">
+                        <div class="pkg-icon"><i class="fas fa-camera"></i></div>
+                        <div class="pkg-name">Silver Package</div>
+                        <div class="pkg-price-wrap">
+                            <span class="pkg-currency">₹</span>
+                            <span class="pkg-price">25,000</span>
+                        </div>
+                        <small style="color: rgba(255,255,255,0.5); font-size: 0.8rem;">Starting Price</small>
+                    </div>
+                    <div class="pkg-body">
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> Professional Photography</li>
+                            <li><i class="fas fa-check-circle"></i> Full HD Video Coverage</li>
+                            <li><i class="fas fa-check-circle"></i> 100 Edited & Retouched Photos</li>
+                            <li><i class="fas fa-check-circle"></i> Hardcover Premium Album</li>
+                            <li><i class="fas fa-check-circle"></i> Same Day Highlight Reel</li>
+                            <li><i class="fas fa-check-circle"></i> Digital Delivery</li>
+                            <li style="color: var(--text-muted);"><i class="fas fa-times-circle" style="color: var(--text-muted);"></i> Drone Coverage</li>
+                            <li style="color: var(--text-muted);"><i class="fas fa-times-circle" style="color: var(--text-muted);"></i> Cinematic Film</li>
+                        </ul>
+                        <div class="pkg-actions">
+                            <a href="#" class="btn-pkg-book" data-open-booking data-package="silver" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </a>
+                            <button class="btn-pkg-pdf" data-pdf-download>
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gold Package (Featured) -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="pkg-card featured">
+                    <div class="pkg-popular-badge">Most Popular</div>
+                    <div class="pkg-header">
+                        <div class="pkg-icon"><i class="fas fa-crown"></i></div>
+                        <div class="pkg-name">Gold Package</div>
+                        <div class="pkg-price-wrap">
+                            <span class="pkg-currency">₹</span>
+                            <span class="pkg-price">50,000</span>
+                        </div>
+                        <small style="color: rgba(17,24,39,0.6); font-size: 0.8rem;">Best Value</small>
+                    </div>
+                    <div class="pkg-body">
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> Professional Photography</li>
+                            <li><i class="fas fa-check-circle"></i> Cinematic 4K Video</li>
+                            <li><i class="fas fa-check-circle"></i> 300 Edited & Retouched Photos</li>
+                            <li><i class="fas fa-check-circle"></i> Premium Leatherette Album</li>
+                            <li><i class="fas fa-check-circle"></i> Drone Coverage</li>
+                            <li><i class="fas fa-check-circle"></i> Pre-Wedding Shoot</li>
+                            <li><i class="fas fa-check-circle"></i> Same Day Highlight</li>
+                            <li><i class="fas fa-check-circle"></i> Digital Gallery Access</li>
+                        </ul>
+                        <div class="pkg-actions">
+                            <a href="#" class="btn-pkg-book" data-open-booking data-package="gold" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </a>
+                            <button class="btn-pkg-pdf" data-pdf-download>
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platinum Package -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="pkg-card">
+                    <div class="pkg-header">
+                        <div class="pkg-icon"><i class="fas fa-gem"></i></div>
+                        <div class="pkg-name">Platinum Package</div>
+                        <div class="pkg-price-wrap">
+                            <span class="pkg-currency">₹</span>
+                            <span class="pkg-price">90,000</span>
+                        </div>
+                        <small style="color: rgba(255,255,255,0.5); font-size: 0.8rem;">All Inclusive</small>
+                    </div>
+                    <div class="pkg-body">
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> Professional Photography</li>
+                            <li><i class="fas fa-check-circle"></i> Cinematic Wedding Film</li>
+                            <li><i class="fas fa-check-circle"></i> Unlimited Edited Photos</li>
+                            <li><i class="fas fa-check-circle"></i> Drone Coverage</li>
+                            <li><i class="fas fa-check-circle"></i> LED Wall Setup</li>
+                            <li><i class="fas fa-check-circle"></i> Premium Crystal Album</li>
+                            <li><i class="fas fa-check-circle"></i> Highlight Reel + Teaser</li>
+                            <li><i class="fas fa-check-circle"></i> Live Streaming</li>
+                        </ul>
+                        <div class="pkg-actions">
+                            <a href="#" class="btn-pkg-book" data-open-booking data-package="platinum" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </a>
+                            <button class="btn-pkg-pdf" data-pdf-download>
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="100">
+            <a href="packages.html" class="btn-gold">
+                <i class="fas fa-list me-2"></i> View All Packages
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US SECTION
+     ============================================================ -->
+<section id="why-us" aria-labelledby="why-title">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Why Us</span>
+            <h2 class="section-title" id="why-title">Why Choose <span>Smily Photography?</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <p class="section-desc mx-auto" style="color: rgba(255,255,255,0.6);">
+                We go beyond just photographs — we deliver an experience that exceeds your expectations every single time.
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="why-title">Professional Team</h3>
+                    <p class="why-desc">Experienced, certified photographers & videographers dedicated to your event.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-camera-retro"></i></div>
+                    <h3 class="why-title">Latest Equipment</h3>
+                    <p class="why-desc">Sony A7 series, Canon R series cameras with professional lighting gear.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-helicopter"></i></div>
+                    <h3 class="why-title">Drone Coverage</h3>
+                    <p class="why-desc">Stunning aerial cinematography for breathtaking venue and crowd shots.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-palette"></i></div>
+                    <h3 class="why-title">Creative Editing</h3>
+                    <p class="why-desc">Hollywood-grade color grading and cinematic post-production editing.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-tag"></i></div>
+                    <h3 class="why-title">Affordable Packages</h3>
+                    <p class="why-desc">Premium quality photography at prices that fit your budget.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-bolt"></i></div>
+                    <h3 class="why-title">Fast Delivery</h3>
+                    <p class="why-desc">Edited photos & films delivered within promised timelines, always.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="350">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-book"></i></div>
+                    <h3 class="why-title">Premium Albums</h3>
+                    <p class="why-desc">Handcrafted, archival-quality photo albums built to last generations.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-headset"></i></div>
+                    <h3 class="why-title">24×7 Support</h3>
+                    <p class="why-desc">Round-the-clock customer support for all your queries and concerns.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS SECTION
+     ============================================================ -->
+<section id="testimonials" aria-labelledby="testimonials-title">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Happy Clients</span>
+            <h2 class="section-title" id="testimonials-title">What Our Clients <span>Say About Us</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+
+        <div class="swiper testimonials-swiper" data-aos="fade-up" data-aos-delay="100">
+            <div class="swiper-wrapper">
+
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar-placeholder" style="background: linear-gradient(135deg, #C89B3C, #E8C068);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">Smily Photography made our wedding look like a Bollywood movie! Every shot was perfectly composed and the editing was absolutely stunning. We couldn't be happier with the results.</p>
+                        <div class="testimonial-name">Priya & Arjun Sharma</div>
+                        <div class="testimonial-event">Wedding – January 2026</div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar-placeholder" style="background: linear-gradient(135deg, #E11D48, #BE123C);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">The pre-wedding shoot at Kodaikanal was a dream come true! The team was so professional, creative and made us feel so comfortable. The drone shots were absolutely breathtaking!</p>
+                        <div class="testimonial-name">Meena & Karthik Kumar</div>
+                        <div class="testimonial-event">Pre-Wedding Shoot – December 2025</div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar-placeholder" style="background: linear-gradient(135deg, #7C3AED, #4C1D95);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">Highly recommended! The Platinum package was worth every rupee. The cinematic film they created for our reception left every guest in tears. Truly amazing photographers!</p>
+                        <div class="testimonial-name">Lakshmi & Vishnu Rajan</div>
+                        <div class="testimonial-event">Reception – November 2025</div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar-placeholder" style="background: linear-gradient(135deg, #059669, #064E3B);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">They did our baby's 1st birthday and the photos were simply magical. Every candid moment was captured perfectly. The editing and album quality exceeded our expectations!</p>
+                        <div class="testimonial-name">Deepa & Suresh Babu</div>
+                        <div class="testimonial-event">Baby Birthday – October 2025</div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar-placeholder" style="background: linear-gradient(135deg, #F59E0B, #B45309);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">Outstanding work! The live streaming setup for our wedding was seamless — our relatives abroad could watch everything in real time. The team is simply the best in Madurai!</p>
+                        <div class="testimonial-name">Anitha & Ramesh Ponnusamy</div>
+                        <div class="testimonial-event">Wedding & Live Stream – February 2026</div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Pagination -->
+            <div class="swiper-pagination testimonials-pagination mt-4" style="position: static; margin-top: 2rem;"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CALL TO ACTION SECTION
+     ============================================================ -->
+<section id="cta" aria-labelledby="cta-title">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-content container" data-aos="zoom-in">
+        <span class="section-badge" style="color: var(--gold-light); background: rgba(200,155,60,0.12);">✦ Ready to Begin?</span>
+        <h2 class="cta-title mt-3" id="cta-title">
+            Ready to Capture Your <span>Beautiful Moments?</span>
+        </h2>
+        <p class="cta-desc">
+            Let's create memories that you and your family will treasure for generations.<br>
+            Contact us today to check availability for your special date.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="#" class="btn-gold" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                <i class="fas fa-calendar-heart"></i> Book Your Event
+            </a>
+            <a href="tel:+919876543210" class="btn-outline-gold" style="color: var(--white);">
+                <i class="fas fa-phone"></i> Call Now
+            </a>
+        </div>
+        <div class="mt-4" style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">
+            <i class="fas fa-map-marker-alt me-2" style="color: var(--gold);"></i>
+            Serving Madurai, Dindigul, Virudhunagar, Sivakasi & surrounding areas
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT SECTION
+     ============================================================ -->
+<section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Get in Touch</span>
+            <h2 class="section-title" id="contact-title">Contact <span>Smily Photography</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <p class="section-desc mx-auto">
+                Have questions or ready to book? We'd love to hear from you. Reach out and we'll get back to you within 24 hours.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Contact Form -->
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="contact-form-card">
+                    <h3 style="font-family: var(--font-display); color: var(--dark); margin-bottom: 1.5rem; font-size: 1.4rem;">
+                        <i class="fas fa-envelope-open-text me-2" style="color: var(--gold);"></i>
+                        Send Us a Message
+                    </h3>
+                    <form id="contact-form" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="name">Full Name *</label>
+                                    <input type="text" id="name" class="form-control-custom" placeholder="Your full name" autocomplete="name">
+                                    <small class="field-error" id="name-error" style="color: var(--accent); display: none; font-size: 0.8rem; margin-top: 4px; display: block;"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" class="form-control-custom" placeholder="+91 98765 43210" autocomplete="tel">
+                                    <small class="field-error" id="phone-error" style="color: var(--accent); display: none; font-size: 0.8rem; margin-top: 4px; display: block;"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="email">Email Address *</label>
+                                    <input type="email" id="email" class="form-control-custom" placeholder="you@example.com" autocomplete="email">
+                                    <small class="field-error" id="email-error" style="color: var(--accent); display: none; font-size: 0.8rem; margin-top: 4px; display: block;"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="event-date">Event Date *</label>
+                                    <input type="date" id="event-date" class="form-control-custom">
+                                    <small class="field-error" id="event-date-error" style="color: var(--accent); display: none; font-size: 0.8rem; margin-top: 4px; display: block;"></small>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="package-select">Select Package</label>
+                                    <select id="package-select" class="form-control-custom">
+                                        <option value="">Choose a package...</option>
+                                        <option value="silver">Silver Package – ₹25,000</option>
+                                        <option value="gold">Gold Package – ₹50,000</option>
+                                        <option value="platinum">Platinum Package – ₹90,000</option>
+                                        <option value="custom">Custom Package</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="message">Your Message *</label>
+                                    <textarea id="message" class="form-control-custom" rows="4" placeholder="Tell us about your event, location, and any special requirements..."></textarea>
+                                    <small class="field-error" id="message-error" style="color: var(--accent); display: none; font-size: 0.8rem; margin-top: 4px; display: block;"></small>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-gold w-100 justify-content-center mt-3">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-lg-5" data-aos="fade-left" data-aos-delay="100">
+                <div class="contact-info-card">
+                    <h3 style="font-family: var(--font-display); color: var(--white); margin-bottom: 2rem; font-size: 1.4rem;">
+                        <span style="color: var(--gold);">Smily</span> Photography
+                    </h3>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <div class="contact-info-label">Phone</div>
+                            <div class="contact-info-value">
+                                <a href="tel:+919876543210" style="color: inherit; text-decoration: none;">+91 9876543210</a><br>
+                                <a href="tel:+919876543211" style="color: inherit; text-decoration: none;">+91 9876543211</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="contact-info-label">Email</div>
+                            <div class="contact-info-value">
+                                <a href="mailto:info@smilyphotography.com" style="color: inherit; text-decoration: none;">info@smilyphotography.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <div class="contact-info-label">Location</div>
+                            <div class="contact-info-value">Anna Nagar, Madurai,<br>Tamil Nadu – 625 020</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div class="contact-info-label">Working Hours</div>
+                            <div class="contact-info-value">Monday – Sunday<br>9:00 AM – 9:00 PM</div>
+                        </div>
+                    </div>
+
+                    <!-- Google Map -->
+                    <div class="map-embed">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62895.0!2d78.1198!3d9.9252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c582b1189633%3A0xdc955b7264f63f6b!2sMadurai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1000000000000"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Smily Photography Location – Madurai">
+                        </iframe>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="footer-social mt-3">
+                        <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/919876543210" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer id="footer" role="contentinfo">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Brand -->
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand">
+                    <i class="fas fa-camera-retro me-2"></i>Smily Photography
+                </div>
+                <p class="footer-desc">
+                    Madurai's premier wedding photography and videography studio, capturing every beautiful moment with passion, creativity, and artistic excellence since 2015.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919876543210" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-btn" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="packages.html"><i class="fas fa-chevron-right"></i> Packages</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    <li><a href="pdf/SmilyPhotographyPackages.pdf" download><i class="fas fa-chevron-right"></i> Download Brochure</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Services</h4>
+                <ul class="footer-links">
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Wedding Photography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Videography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Pre-Wedding Shoot</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Drone Photography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Baby Shoot</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Live Streaming</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-heading">Contact Info</h4>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Anna Nagar, Madurai, Tamil Nadu – 625 020</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span><a href="tel:+919876543210" style="color: inherit;">+91 9876543210</a></span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span><a href="mailto:info@smilyphotography.com" style="color: inherit;">info@smilyphotography.com</a></span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Monday – Sunday: 9 AM – 9 PM</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                    <span><a href="https://wa.me/919876543210" style="color: #25D366;">Chat on WhatsApp</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© 2026 <span>Smily Photography</span>. All Rights Reserved. | Crafted with <i class="fas fa-heart" style="color: var(--accent);"></i> in Madurai, Tamil Nadu</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================================
+     FLOATING BUTTONS
+     ============================================================ -->
+<div class="floating-buttons" aria-label="Quick action buttons">
+    <a href="https://wa.me/919876543210?text=Hello!%20I%20am%20interested%20in%20your%20photography%20services."
+       class="float-btn float-whatsapp"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp"
+       title="Chat on WhatsApp">
+        <div class="pulse-ring" style="background: rgba(37,211,102,0.3);"></div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+919876543210"
+       class="float-btn float-call"
+       aria-label="Call Now"
+       title="Call Now">
+        <i class="fas fa-phone"></i>
+    </a>
+    <button class="float-btn float-top" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

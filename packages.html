@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smily Photography Packages – Silver, Gold & Platinum wedding photography packages starting from ₹25,000. Download our brochure in Madurai, Tamil Nadu.">
+    <meta name="keywords" content="wedding photography packages Madurai, photography pricing, wedding videography cost Tamil Nadu, affordable wedding photographer">
+    <title>Packages & Pricing | Smily Photography – Madurai Wedding Photography</title>
+    <link rel="icon" type="image/png" href="images/gallery2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .compare-table th { background: var(--dark); color: var(--gold); text-align: center; padding: 1rem; font-family: var(--font-display); font-weight: 700; }
+        .compare-table td { text-align: center; padding: 0.9rem 1rem; font-size: 0.9rem; border-bottom: 1px solid rgba(200,155,60,0.08); }
+        .compare-table tr:hover td { background: rgba(200,155,60,0.04); }
+        .compare-table .feature-name { text-align: left; font-weight: 500; color: var(--dark); }
+        .compare-table .check { color: #10B981; font-size: 1.1rem; }
+        .compare-table .cross { color: #9CA3AF; font-size: 1rem; }
+        .compare-table .highlight-col { background: rgba(200,155,60,0.05); }
+        .pkg-compare-header { background: var(--gradient-gold) !important; color: var(--dark) !important; }
+        .add-on-card { background: var(--white); border: 1px solid rgba(200,155,60,0.15); border-radius: var(--radius); padding: 1.5rem; text-align: center; transition: var(--transition); }
+        .add-on-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+    </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">📷 Smily Photography</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 1rem; overflow: hidden; border: 1px solid rgba(200,155,60,0.2);">
+            <div class="modal-header" style="background: var(--dark); border-bottom: 1px solid rgba(200,155,60,0.2); padding: 1.5rem 2rem;">
+                <h5 class="modal-title" style="font-family: var(--font-display); color: var(--gold); font-size: 1.4rem;"><i class="fas fa-calendar-heart me-2"></i>Book Your Package</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="padding: 2rem; background: #fff;">
+                <form id="booking-modal-form">
+                    <div class="form-group"><label class="form-label-custom">Your Name *</label><input type="text" class="form-control-custom" placeholder="Full name" required></div>
+                    <div class="row g-3">
+                        <div class="col-6"><div class="form-group"><label class="form-label-custom">Phone *</label><input type="tel" class="form-control-custom" placeholder="+91" required></div></div>
+                        <div class="col-6"><div class="form-group"><label class="form-label-custom">Event Date *</label><input type="date" class="form-control-custom" required></div></div>
+                    </div>
+                    <div class="form-group"><label class="form-label-custom">Package</label>
+                        <select id="modal-package" class="form-control-custom">
+                            <option value="">Select Package</option>
+                            <option value="silver">Silver – ₹25,000</option>
+                            <option value="gold">Gold – ₹50,000</option>
+                            <option value="platinum">Platinum – ₹90,000</option>
+                            <option value="custom">Custom Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label class="form-label-custom">Message</label><textarea class="form-control-custom" rows="3" placeholder="Tell us about your event..."></textarea></div>
+                    <button type="submit" class="btn-gold w-100 justify-content-center mt-2"><i class="fas fa-paper-plane"></i> Send Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav id="main-navbar" class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+            <i class="fas fa-camera-retro"></i>
+            <div>Smily Photography<span>Wedding & Events</span></div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link-custom active" href="packages.html">Packages</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="index.html#testimonials">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 navbar-buttons">
+                <a href="tel:+919876543210" class="nav-link btn-call"><i class="fas fa-phone me-1"></i> Call Now</a>
+                <a href="#" class="nav-link btn-book-nav" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-calendar-check me-1"></i> Book Now</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero" style="position: relative;">
+    <div style="position: absolute; inset: 0; background-image: url('images/hero2.jpg'); background-size: cover; background-position: center;"></div>
+    <div style="position: absolute; inset: 0; background: rgba(17,24,39,0.82);"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="section-badge" style="color: var(--gold-light); background: rgba(200,155,60,0.12);">✦ Transparent Pricing</div>
+        <h1 class="page-hero-title mt-2">Photography <span>Packages</span></h1>
+        <div class="breadcrumb-custom mt-2">
+            <a href="index.html">Home</a>
+            <span class="sep"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></span>
+            <span>Packages</span>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Download Banner -->
+<section style="padding: 2rem 0; background: var(--dark); border-top: 1px solid rgba(200,155,60,0.2);">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <h3 style="font-family: var(--font-display); color: var(--white); margin-bottom: 0.25rem; font-size: 1.3rem;">
+                    <i class="fas fa-file-pdf me-2" style="color: var(--accent);"></i>Download Our Complete Brochure
+                </h3>
+                <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 0;">
+                    Get all package details, inclusions, terms & conditions in a single PDF.
+                </p>
+            </div>
+            <button class="btn-gold" data-pdf-download style="white-space:nowrap;">
+                <i class="fas fa-download me-2"></i>Download PDF Brochure
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     PACKAGES SECTION
+     ============================================================ -->
+<section style="padding: 5rem 0; background: var(--off-white);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Choose Your Package</span>
+            <h2 class="section-title">Premium Photography <span>Packages</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div><div class="diamond"></div><div class="line"></div>
+            </div>
+            <p class="section-desc mx-auto">Crafted to suit every budget and vision. All packages include our signature editing style and professional service guarantee.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <!-- Silver -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="pkg-card h-100">
+                    <div class="pkg-header">
+                        <div class="pkg-icon"><i class="fas fa-camera"></i></div>
+                        <div class="pkg-name">Silver Package</div>
+                        <div class="pkg-price-wrap"><span class="pkg-currency">₹</span><span class="pkg-price">25,000</span></div>
+                        <small style="color: rgba(255,255,255,0.5); font-size: 0.8rem;">Perfect for intimate events</small>
+                    </div>
+                    <div class="pkg-body">
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> 1 Professional Photographer</li>
+                            <li><i class="fas fa-check-circle"></i> Full HD Video (1 Camera)</li>
+                            <li><i class="fas fa-check-circle"></i> 100 Professionally Edited Photos</li>
+                            <li><i class="fas fa-check-circle"></i> Hardcover 20×30 Album (30 pages)</li>
+                            <li><i class="fas fa-check-circle"></i> Same Day Highlight Reel (3 min)</li>
+                            <li><i class="fas fa-check-circle"></i> USB Drive Delivery</li>
+                            <li><i class="fas fa-check-circle"></i> Online Gallery Access (6 months)</li>
+                            <li><i class="fas fa-check-circle"></i> WhatsApp Delivery Updates</li>
+                            <li style="color: var(--text-muted);"><i class="fas fa-times-circle" style="color: var(--text-muted);"></i> Drone Coverage</li>
+                            <li style="color: var(--text-muted);"><i class="fas fa-times-circle" style="color: var(--text-muted);"></i> Pre-Wedding Shoot</li>
+                            <li style="color: var(--text-muted);"><i class="fas fa-times-circle" style="color: var(--text-muted);"></i> Cinematic Film</li>
+                        </ul>
+                        <div class="pkg-actions mt-auto">
+                            <a href="#" class="btn-pkg-book" data-open-booking data-package="silver" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                <i class="fas fa-calendar-check"></i> Book This Package
+                            </a>
+                            <button class="btn-pkg-pdf" data-pdf-download>
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </button>
+                            <a href="contact.html" class="btn-pkg-pdf" style="border-color: rgba(200,155,60,0.3);">
+                                <i class="fas fa-phone"></i> Enquire Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gold (Featured) -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="pkg-card featured h-100">
+                    <div class="pkg-popular-badge">Most Popular</div>
+                    <div class="pkg-header">
+                        <div class="pkg-icon"><i class="fas fa-crown"></i></div>
+                        <div class="pkg-name">Gold Package</div>
+                        <div class="pkg-price-wrap"><span class="pkg-currency">₹</span><span class="pkg-price">50,000</span></div>
+                        <small style="color: rgba(17,24,39,0.6); font-size: 0.8rem;">Best value for weddings</small>
+                    </div>
+                    <div class="pkg-body">
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> 2 Professional Photographers</li>
+                            <li><i class="fas fa-check-circle"></i> Cinematic 4K Video (2 Cameras)</li>
+                            <li><i class="fas fa-check-circle"></i> 300 Professionally Edited Photos</li>
+                            <li><i class="fas fa-check-circle"></i> Premium Leatherette Album (50 pages)</li>
+                            <li><i class="fas fa-check-circle"></i> Drone Coverage (Licensed Pilot)</li>
+                            <li><i class="fas fa-check-circle"></i> Pre-Wedding Outdoor Shoot</li>
+                            <li><i class="fas fa-check-circle"></i> Same Day Highlight (5 min)</li>
+                            <li><i class="fas fa-check-circle"></i> Digital Gallery Access (1 year)</li>
+                            <li><i class="fas fa-check-circle"></i> USB Drive + Cloud Delivery</li>
+                            <li><i class="fas fa-check-circle"></i> One Candid Photographer</li>
+                            <li style="color: var(--text-muted);"><i class="fas fa-times-circle" style="color: var(--text-muted);"></i> LED Wall Setup</li>
+                        </ul>
+                        <div class="pkg-actions mt-auto">
+                            <a href="#" class="btn-pkg-book" data-open-booking data-package="gold" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                <i class="fas fa-calendar-check"></i> Book This Package
+                            </a>
+                            <button class="btn-pkg-pdf" data-pdf-download>
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platinum -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="pkg-card h-100">
+                    <div class="pkg-header">
+                        <div class="pkg-icon"><i class="fas fa-gem"></i></div>
+                        <div class="pkg-name">Platinum Package</div>
+                        <div class="pkg-price-wrap"><span class="pkg-currency">₹</span><span class="pkg-price">90,000</span></div>
+                        <small style="color: rgba(255,255,255,0.5); font-size: 0.8rem;">All-inclusive luxury</small>
+                    </div>
+                    <div class="pkg-body">
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> 3+ Professional Photographers</li>
+                            <li><i class="fas fa-check-circle"></i> Cinematic Wedding Film (4K 8-bit)</li>
+                            <li><i class="fas fa-check-circle"></i> Unlimited Edited Photos</li>
+                            <li><i class="fas fa-check-circle"></i> Premium Crystal Album (80 pages)</li>
+                            <li><i class="fas fa-check-circle"></i> Professional Drone Coverage</li>
+                            <li><i class="fas fa-check-circle"></i> LED Wall 10×12 ft Setup</li>
+                            <li><i class="fas fa-check-circle"></i> Live Streaming (YouTube/FB)</li>
+                            <li><i class="fas fa-check-circle"></i> Highlight Reel + Teaser Film</li>
+                            <li><i class="fas fa-check-circle"></i> Pre-Wedding Outdoor Shoot</li>
+                            <li><i class="fas fa-check-circle"></i> Lifetime Digital Archive</li>
+                            <li><i class="fas fa-check-circle"></i> Priority 7-Day Delivery</li>
+                        </ul>
+                        <div class="pkg-actions mt-auto">
+                            <a href="#" class="btn-pkg-book" data-open-booking data-package="platinum" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                <i class="fas fa-calendar-check"></i> Book This Package
+                            </a>
+                            <button class="btn-pkg-pdf" data-pdf-download>
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     COMPARISON TABLE
+     ============================================================ -->
+<section style="padding: 5rem 0; background: var(--white);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Detailed Comparison</span>
+            <h2 class="section-title">Package <span>Comparison</span></h2>
+        </div>
+        <div class="table-responsive" data-aos="fade-up" data-aos-delay="100">
+            <table class="table compare-table" style="border-radius: var(--radius); overflow: hidden; min-width: 600px;">
+                <thead>
+                    <tr>
+                        <th style="text-align:left; width:40%;">Feature</th>
+                        <th>Silver</th>
+                        <th class="pkg-compare-header">Gold ⭐</th>
+                        <th>Platinum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="feature-name">Price</td><td>₹25,000</td><td class="highlight-col"><strong>₹50,000</strong></td><td>₹90,000</td></tr>
+                    <tr><td class="feature-name">Photographers</td><td>1</td><td class="highlight-col">2</td><td>3+</td></tr>
+                    <tr><td class="feature-name">Video Coverage</td><td>Full HD</td><td class="highlight-col">4K Cinematic</td><td>4K Cinematic Film</td></tr>
+                    <tr><td class="feature-name">Edited Photos</td><td>100</td><td class="highlight-col">300</td><td>Unlimited</td></tr>
+                    <tr><td class="feature-name">Album</td><td>Hardcover 30 pg</td><td class="highlight-col">Leatherette 50 pg</td><td>Crystal 80 pg</td></tr>
+                    <tr><td class="feature-name">Drone Coverage</td><td><i class="fas fa-times cross"></i></td><td class="highlight-col"><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td></tr>
+                    <tr><td class="feature-name">Pre-Wedding Shoot</td><td><i class="fas fa-times cross"></i></td><td class="highlight-col"><i class="fas fa-check check"></i></td><td><i class="fas fa-check check"></i></td></tr>
+                    <tr><td class="feature-name">Highlight Reel</td><td>3 min</td><td class="highlight-col">5 min</td><td>Full Film + Teaser</td></tr>
+                    <tr><td class="feature-name">LED Wall</td><td><i class="fas fa-times cross"></i></td><td class="highlight-col"><i class="fas fa-times cross"></i></td><td><i class="fas fa-check check"></i></td></tr>
+                    <tr><td class="feature-name">Live Streaming</td><td><i class="fas fa-times cross"></i></td><td class="highlight-col"><i class="fas fa-times cross"></i></td><td><i class="fas fa-check check"></i></td></tr>
+                    <tr><td class="feature-name">Gallery Access</td><td>6 months</td><td class="highlight-col">1 year</td><td>Lifetime</td></tr>
+                    <tr><td class="feature-name">Delivery Time</td><td>15-20 days</td><td class="highlight-col">10-15 days</td><td>7 days (Priority)</td></tr>
+                    <tr>
+                        <td class="feature-name"></td>
+                        <td><a href="#" class="btn-pkg-book" style="font-size:0.8rem; padding:0.5rem 1rem;" data-open-booking data-package="silver" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Silver</a></td>
+                        <td class="highlight-col"><a href="#" class="btn-pkg-book" style="font-size:0.8rem; padding:0.5rem 1rem;" data-open-booking data-package="gold" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Gold</a></td>
+                        <td><a href="#" class="btn-pkg-book" style="font-size:0.8rem; padding:0.5rem 1rem;" data-open-booking data-package="platinum" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Platinum</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ADD-ONS
+     ============================================================ -->
+<section style="padding: 5rem 0; background: var(--off-white);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Customize Your Package</span>
+            <h2 class="section-title">Add-On <span>Services</span></h2>
+            <p class="section-desc mx-auto">Enhance your package with additional services to make your coverage even more special.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="add-on-card">
+                    <i class="fas fa-helicopter" style="font-size:2rem; color:var(--gold); margin-bottom:0.75rem; display:block;"></i>
+                    <h4 style="font-family: var(--font-display); color:var(--dark); font-size:1.05rem; margin-bottom:0.5rem;">Drone Add-On</h4>
+                    <div style="color: var(--gold-dark); font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">+₹5,000</div>
+                    <p style="font-size:0.82rem; color:var(--text-body);">Professional drone aerial shots for 1 hour coverage</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="add-on-card">
+                    <i class="fas fa-broadcast-tower" style="font-size:2rem; color:var(--gold); margin-bottom:0.75rem; display:block;"></i>
+                    <h4 style="font-family: var(--font-display); color:var(--dark); font-size:1.05rem; margin-bottom:0.5rem;">Live Streaming</h4>
+                    <div style="color: var(--gold-dark); font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">+₹8,000</div>
+                    <p style="font-size:0.82rem; color:var(--text-body);">Multi-platform live streaming setup for 4 hours</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="add-on-card">
+                    <i class="fas fa-photo-film" style="font-size:2rem; color:var(--gold); margin-bottom:0.75rem; display:block;"></i>
+                    <h4 style="font-family: var(--font-display); color:var(--dark); font-size:1.05rem; margin-bottom:0.5rem;">Extra Album Copy</h4>
+                    <div style="color: var(--gold-dark); font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">+₹3,500</div>
+                    <p style="font-size:0.82rem; color:var(--text-body);">Additional copy of your premium photo album</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="add-on-card">
+                    <i class="fas fa-heart" style="font-size:2rem; color:var(--gold); margin-bottom:0.75rem; display:block;"></i>
+                    <h4 style="font-family: var(--font-display); color:var(--dark); font-size:1.05rem; margin-bottom:0.5rem;">Pre-Wedding Shoot</h4>
+                    <div style="color: var(--gold-dark); font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">+₹6,000</div>
+                    <p style="font-size:0.82rem; color:var(--text-body);">4-hour outdoor pre-wedding shoot with 50 edited photos</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="add-on-card">
+                    <i class="fas fa-tv" style="font-size:2rem; color:var(--gold); margin-bottom:0.75rem; display:block;"></i>
+                    <h4 style="font-family: var(--font-display); color:var(--dark); font-size:1.05rem; margin-bottom:0.5rem;">LED Wall Rental</h4>
+                    <div style="color: var(--gold-dark); font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">+₹12,000</div>
+                    <p style="font-size:0.82rem; color:var(--text-body);">10×12 ft LED wall setup and operation for your event</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="add-on-card">
+                    <i class="fas fa-photo-video" style="font-size:2rem; color:var(--gold); margin-bottom:0.75rem; display:block;"></i>
+                    <h4 style="font-family: var(--font-display); color:var(--dark); font-size:1.05rem; margin-bottom:0.5rem;">Instagram Reels</h4>
+                    <div style="color: var(--gold-dark); font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">+₹2,500</div>
+                    <p style="font-size:0.82rem; color:var(--text-body);">3 professionally edited Instagram reels from your event</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="350">
+                <div class="add-on-card">
+                    <i class="fas fa-print" style="font-size:2rem; color:var(--gold); margin-bottom:0.75rem; display:block;"></i>
+                    <h4 style="font-family: var(--font-display); color:var(--dark); font-size:1.05rem; margin-bottom:0.5rem;">Large Canvas Print</h4>
+                    <div style="color: var(--gold-dark); font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">+₹1,500</div>
+                    <p style="font-size:0.82rem; color:var(--text-body);">24×36 inch premium canvas print of your best photo</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="add-on-card">
+                    <i class="fas fa-baby" style="font-size:2rem; color:var(--gold); margin-bottom:0.75rem; display:block;"></i>
+                    <h4 style="font-family: var(--font-display); color:var(--dark); font-size:1.05rem; margin-bottom:0.5rem;">Maternity Shoot</h4>
+                    <div style="color: var(--gold-dark); font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">+₹4,000</div>
+                    <p style="font-size:0.82rem; color:var(--text-body);">3-hour maternity photography session with 40 edited photos</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up">
+            <p style="color: var(--text-body); font-size: 0.95rem; margin-bottom: 1.5rem;">
+                Need a fully custom package? Contact us for a <strong style="color: var(--gold-dark);">tailored quote</strong> based on your specific requirements.
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="contact.html" class="btn-gold"><i class="fas fa-envelope me-2"></i>Get Custom Quote</a>
+                <button class="btn-outline-gold" data-pdf-download style="color: var(--dark); border-color: var(--gold);"><i class="fas fa-file-pdf me-2"></i>Download Brochure</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding: 5rem 0; position: relative; overflow: hidden;">
+    <div class="cta-bg" style="background-image: url('images/hero1.jpg');"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-content container" data-aos="zoom-in">
+        <h2 class="cta-title">Capture Your <span>Perfect Wedding Moments</span></h2>
+        <p class="cta-desc">Contact us today to secure your date. Limited slots available each month.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="#" class="btn-gold" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-calendar-heart"></i> Book Now</a>
+            <a href="tel:+919876543210" class="btn-outline-gold" style="color: var(--white);"><i class="fas fa-phone"></i> Call Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand"><i class="fas fa-camera-retro me-2"></i>Smily Photography</div>
+                <p class="footer-desc">Madurai's premier wedding photography and videography studio, capturing every beautiful moment since 2015.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919876543210" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="packages.html"><i class="fas fa-chevron-right"></i> Packages</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Packages</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Silver – ₹25,000</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Gold – ₹50,000</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Platinum – ₹90,000</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Custom Package</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-heading">Contact</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Anna Nagar, Madurai, TN – 625 020</span></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i><span><a href="tel:+919876543210" style="color:inherit;">+91 9876543210</a></span></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i><span><a href="mailto:info@smilyphotography.com" style="color:inherit;">info@smilyphotography.com</a></span></div>
+                <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Mon – Sun: 9 AM – 9 PM</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 <span>Smily Photography</span>. All Rights Reserved.</span></div>
+    </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="floating-buttons">
+    <a href="https://wa.me/919876543210" class="float-btn float-whatsapp" target="_blank" title="WhatsApp">
+        <div class="pulse-ring" style="background: rgba(37,211,102,0.3);"></div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+919876543210" class="float-btn float-call" title="Call"><i class="fas fa-phone"></i></a>
+    <button class="float-btn float-top" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

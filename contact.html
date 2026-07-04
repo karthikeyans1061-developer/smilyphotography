@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Smily Photography – Book your wedding or event photography in Madurai, Tamil Nadu. Call +91 9876543210, email us, or fill out the form.">
+    <meta name="keywords" content="contact Smily Photography, book wedding photographer Madurai, photography booking Tamil Nadu, wedding photographer contact">
+    <title>Contact Us | Smily Photography – Wedding Photography Madurai</title>
+    <link rel="icon" type="image/png" href="images/gallery2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .faq-item { border: 1px solid rgba(200,155,60,0.15); border-radius: var(--radius-sm); margin-bottom: 0.75rem; overflow: hidden; }
+        .faq-question { padding: 1.1rem 1.5rem; background: var(--white); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--dark); font-size: 0.95rem; transition: var(--transition); }
+        .faq-question:hover, .faq-question.open { background: rgba(200,155,60,0.05); color: var(--gold-dark); }
+        .faq-question i { transition: transform 0.3s ease; color: var(--gold); flex-shrink: 0; margin-left: 1rem; }
+        .faq-question.open i { transform: rotate(180deg); }
+        .faq-answer { padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; color: var(--text-body); font-size: 0.9rem; line-height: 1.8; }
+        .faq-answer.open { max-height: 200px; padding: 1rem 1.5rem; }
+    </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">📷 Smily Photography</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav id="main-navbar" class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+            <i class="fas fa-camera-retro"></i>
+            <div>Smily Photography<span>Wedding & Events</span></div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="packages.html">Packages</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="index.html#testimonials">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link-custom active" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 navbar-buttons">
+                <a href="tel:+919876543210" class="nav-link btn-call"><i class="fas fa-phone me-1"></i> Call Now</a>
+                <a href="#" class="nav-link btn-book-nav" onclick="document.getElementById('name').focus(); return false;">
+                    <i class="fas fa-calendar-check me-1"></i> Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero" style="position: relative;">
+    <div style="position: absolute; inset: 0; background-image: url('images/hero3.jpg'); background-size: cover; background-position: center;"></div>
+    <div style="position: absolute; inset: 0; background: rgba(17,24,39,0.82);"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="section-badge" style="color: var(--gold-light); background: rgba(200,155,60,0.12);">✦ Reach Out</div>
+        <h1 class="page-hero-title mt-2">Contact <span>Smily Photography</span></h1>
+        <div class="breadcrumb-custom mt-2">
+            <a href="index.html">Home</a>
+            <span class="sep"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></span>
+            <span>Contact</span>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Contact Bars -->
+<section style="padding: 2rem 0; background: var(--dark); border-bottom: 1px solid rgba(200,155,60,0.15);">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <a href="tel:+919876543210" style="color: inherit; text-decoration: none;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                        <div style="width:50px; height:50px; background: rgba(200,155,60,0.15); border:1px solid rgba(200,155,60,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:1.2rem;">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div style="text-align:left;">
+                            <div style="font-size:0.75rem; color: var(--gold); letter-spacing:2px; text-transform:uppercase; font-weight:600;">Call Us</div>
+                            <div style="color: rgba(255,255,255,0.9); font-size:1rem; font-weight:600;">+91 9876543210</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="https://wa.me/919876543210" style="color: inherit; text-decoration: none;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                        <div style="width:50px; height:50px; background: rgba(37,211,102,0.15); border:1px solid rgba(37,211,102,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#25D366; font-size:1.2rem;">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div style="text-align:left;">
+                            <div style="font-size:0.75rem; color: #25D366; letter-spacing:2px; text-transform:uppercase; font-weight:600;">WhatsApp</div>
+                            <div style="color: rgba(255,255,255,0.9); font-size:1rem; font-weight:600;">Chat Instantly</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="mailto:info@smilyphotography.com" style="color: inherit; text-decoration: none;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                        <div style="width:50px; height:50px; background: rgba(200,155,60,0.15); border:1px solid rgba(200,155,60,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:1.2rem;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div style="text-align:left;">
+                            <div style="font-size:0.75rem; color: var(--gold); letter-spacing:2px; text-transform:uppercase; font-weight:600;">Email Us</div>
+                            <div style="color: rgba(255,255,255,0.9); font-size:0.9rem; font-weight:600;">info@smilyphotography.com</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT FORM & INFO
+     ============================================================ -->
+<section id="contact" style="padding: 5rem 0; background: var(--white);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Book a Session</span>
+            <h2 class="section-title">Let's <span>Plan Your Event</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div><div class="diamond"></div><div class="line"></div>
+            </div>
+            <p class="section-desc mx-auto">Fill in the form below and our team will reach out within 24 hours to discuss your event details.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Form -->
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="contact-form-card">
+                    <h3 style="font-family: var(--font-display); color: var(--dark); margin-bottom: 1.5rem; font-size: 1.4rem;">
+                        <i class="fas fa-calendar-heart me-2" style="color: var(--gold);"></i>Book Your Photography Session
+                    </h3>
+                    <form id="contact-form" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="name">Full Name *</label>
+                                    <input type="text" id="name" class="form-control-custom" placeholder="Your full name" autocomplete="name">
+                                    <small class="field-error" id="name-error" style="color: var(--accent); font-size: 0.8rem; margin-top: 4px; display:block;"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" class="form-control-custom" placeholder="+91 98765 43210" autocomplete="tel">
+                                    <small class="field-error" id="phone-error" style="color: var(--accent); font-size: 0.8rem; margin-top: 4px; display:block;"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="email">Email Address *</label>
+                                    <input type="email" id="email" class="form-control-custom" placeholder="you@example.com" autocomplete="email">
+                                    <small class="field-error" id="email-error" style="color: var(--accent); font-size: 0.8rem; margin-top: 4px; display:block;"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="event-date">Event Date *</label>
+                                    <input type="date" id="event-date" class="form-control-custom">
+                                    <small class="field-error" id="event-date-error" style="color: var(--accent); font-size: 0.8rem; margin-top: 4px; display:block;"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="event-type">Event Type</label>
+                                    <select id="event-type" class="form-control-custom">
+                                        <option value="">Select event type</option>
+                                        <option>Wedding</option>
+                                        <option>Engagement</option>
+                                        <option>Pre-Wedding Shoot</option>
+                                        <option>Reception</option>
+                                        <option>Baby Shower / Maternity</option>
+                                        <option>Baby Shoot</option>
+                                        <option>Birthday</option>
+                                        <option>Puberty Ceremony</option>
+                                        <option>House Warming</option>
+                                        <option>Corporate Event</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="package-select">Package Interest</label>
+                                    <select id="package-select" class="form-control-custom">
+                                        <option value="">Choose a package</option>
+                                        <option value="silver">Silver – ₹25,000</option>
+                                        <option value="gold">Gold – ₹50,000</option>
+                                        <option value="platinum">Platinum – ₹90,000</option>
+                                        <option value="custom">Custom Package</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="venue">Event Venue / Location</label>
+                                    <input type="text" id="venue" class="form-control-custom" placeholder="Venue name, city, district...">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label-custom" for="message">Additional Message *</label>
+                                    <textarea id="message" class="form-control-custom" rows="5" placeholder="Tell us more about your event, special requirements, preferred style..."></textarea>
+                                    <small class="field-error" id="message-error" style="color: var(--accent); font-size: 0.8rem; margin-top: 4px; display:block;"></small>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-gold w-100 justify-content-center mt-3" style="padding: 1rem;">
+                            <i class="fas fa-paper-plane me-2"></i> Send Message & Book Session
+                        </button>
+                        <p style="text-align:center; margin-top:1rem; font-size:0.82rem; color: var(--text-muted);">
+                            <i class="fas fa-shield-check me-1" style="color:var(--gold);"></i> Your information is safe. We never share your data.
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-lg-5" data-aos="fade-left" data-aos-delay="100">
+                <div class="contact-info-card" style="height: 100%;">
+                    <h3 style="font-family: var(--font-display); color: var(--white); margin-bottom: 2rem; font-size: 1.4rem;">
+                        <span style="color: var(--gold);">Smily</span> Photography Studio
+                    </h3>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <div class="contact-info-label">Studio Address</div>
+                            <div class="contact-info-value">15, Anna Nagar Main Road,<br>Madurai – 625 020<br>Tamil Nadu, India</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <div class="contact-info-label">Phone & WhatsApp</div>
+                            <div class="contact-info-value">
+                                <a href="tel:+919876543210" style="color:inherit; display:block;">+91 9876543210 (Primary)</a>
+                                <a href="tel:+919876543211" style="color:inherit; display:block;">+91 9876543211 (Alternate)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="contact-info-label">Email</div>
+                            <div class="contact-info-value">
+                                <a href="mailto:info@smilyphotography.com" style="color:inherit; display:block;">info@smilyphotography.com</a>
+                                <a href="mailto:booking@smilyphotography.com" style="color:inherit; display:block;">booking@smilyphotography.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div class="contact-info-label">Working Hours</div>
+                            <div class="contact-info-value">Monday – Sunday<br>9:00 AM – 9:00 PM IST</div>
+                        </div>
+                    </div>
+
+                    <!-- Google Map -->
+                    <div class="map-embed">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125891.33!2d78.04835!3d9.925201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c582b1189633%3A0xdc955b7264f63f6b!2sMadurai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1000000000001"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Smily Photography – Madurai Location">
+                        </iframe>
+                    </div>
+
+                    <!-- Social -->
+                    <div style="margin-top: 1.5rem;">
+                        <div style="font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:0.75rem;">Follow Us</div>
+                        <div class="footer-social" style="display:flex; gap:0.75rem;">
+                            <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="https://wa.me/919876543210" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" class="social-btn" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     FAQ SECTION
+     ============================================================ -->
+<section style="padding: 5rem 0; background: var(--off-white);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Common Questions</span>
+            <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+            <p class="section-desc mx-auto">Got questions? We've got answers. If you don't find what you're looking for, feel free to call us.</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-9" data-aos="fade-up" data-aos-delay="100">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">How early should I book Smily Photography for my wedding? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">We recommend booking at least 3-6 months in advance, especially for peak wedding season (October–February). Popular dates fill up quickly and we only accept a limited number of bookings per month to ensure dedicated service to each client.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">What is included in the photography packages? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Each package includes professional photographers, video coverage, a premium photo album, edited photos, and digital delivery. The Gold and Platinum packages also include drone coverage, pre-wedding shoots, and additional features. View our complete packages page for detailed inclusions.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">How long does it take to receive the edited photos and videos? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Edited photos are delivered within 10-20 days (depending on your package). Cinematic films take 15-25 days. Platinum package customers receive priority 7-day delivery for photos. We always keep you updated on the progress via WhatsApp.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Do you travel outside Madurai for events? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes! We cover all of Tamil Nadu and can travel across India for destination weddings. Travel and accommodation costs for locations outside Madurai are charged separately. Contact us for an outstation quote.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">What is your cancellation and refund policy? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">A 30% advance is required to confirm your booking. In case of cancellation, the advance is non-refundable but can be transferred to a future booking within 12 months. Full refunds are provided if we are unable to deliver the promised services.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Do you provide raw/unedited photos? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">No, we only deliver professionally edited photos. Raw files represent our unfinished work and don't reflect our quality standards. All delivered photos go through our signature editing process for consistent, premium results.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Can we customize a package to our specific needs? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Absolutely! We offer fully customizable packages. Contact us with your specific requirements (event type, duration, coverage needed) and we'll create a personalized package and quote just for you. We also offer individual add-on services.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand"><i class="fas fa-camera-retro me-2"></i>Smily Photography</div>
+                <p class="footer-desc">Madurai's premier wedding photography and videography studio, capturing every beautiful moment with passion since 2015.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919876543210" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="packages.html"><i class="fas fa-chevron-right"></i> Packages</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Services</h4>
+                <ul class="footer-links">
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Wedding Photography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Videography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Pre-Wedding Shoot</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Drone Photography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Live Streaming</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-heading">Contact</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Anna Nagar, Madurai, TN – 625 020</span></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i><span><a href="tel:+919876543210" style="color:inherit;">+91 9876543210</a></span></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i><span><a href="mailto:info@smilyphotography.com" style="color:inherit;">info@smilyphotography.com</a></span></div>
+                <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Mon – Sun: 9 AM – 9 PM</span></div>
+                <div class="footer-contact-item"><i class="fab fa-whatsapp" style="color:#25D366;"></i><span><a href="https://wa.me/919876543210" style="color:#25D366;">Chat on WhatsApp</a></span></div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 <span>Smily Photography</span>. All Rights Reserved.</span></div>
+    </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="floating-buttons">
+    <a href="https://wa.me/919876543210" class="float-btn float-whatsapp" target="_blank" title="WhatsApp">
+        <div class="pulse-ring" style="background: rgba(37,211,102,0.3);"></div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+919876543210" class="float-btn float-call" title="Call"><i class="fas fa-phone"></i></a>
+    <button class="float-btn float-top" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>
+    function toggleFaq(el) {
+        const answer = el.nextElementSibling;
+        const isOpen = el.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('open'));
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+
+        if (!isOpen) {
+            el.classList.add('open');
+            answer.classList.add('open');
+        }
+    }
+</script>
+</body>
+</html>

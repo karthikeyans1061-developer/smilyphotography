@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Smily Photography – Madurai's trusted wedding photography studio with 10+ years of experience. Learn about our team, vision, and passion for capturing beautiful moments.">
+    <meta name="keywords" content="about smily photography, Madurai wedding photographer, professional photography team, Tamil Nadu photography studio">
+    <title>About Us | Smily Photography – Premium Wedding Photography Madurai</title>
+
+    <link rel="icon" type="image/png" href="images/gallery2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">📷 Smily Photography</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox-overlay" class="lightbox-overlay">
+    <button class="lightbox-close"><i class="fas fa-times"></i></button>
+    <button class="lightbox-nav lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+    <img src="" alt="Gallery" class="lightbox-img">
+    <button class="lightbox-nav lightbox-next"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 1rem; overflow: hidden; border: 1px solid rgba(200,155,60,0.2);">
+            <div class="modal-header" style="background: var(--dark); border-bottom: 1px solid rgba(200,155,60,0.2); padding: 1.5rem 2rem;">
+                <h5 class="modal-title" style="font-family: var(--font-display); color: var(--gold); font-size: 1.4rem;"><i class="fas fa-calendar-heart me-2"></i>Book Your Event</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="padding: 2rem; background: #fff;">
+                <form>
+                    <div class="form-group"><label class="form-label-custom">Your Name *</label><input type="text" class="form-control-custom" placeholder="Full name" required></div>
+                    <div class="row g-3">
+                        <div class="col-6"><div class="form-group"><label class="form-label-custom">Phone *</label><input type="tel" class="form-control-custom" placeholder="+91" required></div></div>
+                        <div class="col-6"><div class="form-group"><label class="form-label-custom">Event Date *</label><input type="date" class="form-control-custom" required></div></div>
+                    </div>
+                    <div class="form-group"><label class="form-label-custom">Package</label><select class="form-control-custom"><option>Select Package</option><option>Silver – ₹25,000</option><option>Gold – ₹50,000</option><option>Platinum – ₹90,000</option></select></div>
+                    <button type="submit" class="btn-gold w-100 justify-content-center mt-2"><i class="fas fa-paper-plane"></i> Send Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav id="main-navbar" class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+            <i class="fas fa-camera-retro"></i>
+            <div>Smily Photography<span>Wedding & Events</span></div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link-custom active" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="packages.html">Packages</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="index.html#testimonials">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 navbar-buttons">
+                <a href="tel:+919876543210" class="nav-link btn-call"><i class="fas fa-phone me-1"></i> Call Now</a>
+                <a href="#" class="nav-link btn-book-nav" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-calendar-check me-1"></i> Book Now</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero" style="background-image: url('images/photographer.jpg'); background-size: cover; background-position: center top;">
+    <div style="position: absolute; inset: 0; background: rgba(17,24,39,0.75);"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="section-badge" style="color: var(--gold-light); background: rgba(200,155,60,0.12);">✦ Our Story</div>
+        <h1 class="page-hero-title mt-2">About <span>Smily Photography</span></h1>
+        <div class="breadcrumb-custom mt-2">
+            <a href="index.html">Home</a>
+            <span class="sep"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></span>
+            <span>About Us</span>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     OUR STORY
+     ============================================================ -->
+<section style="padding: 5rem 0; background: var(--white);">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="about-img-wrapper">
+                    <div class="about-frame"></div>
+                    <img src="images/photographer.jpg" alt="Lead Photographer – Smily Photography" class="about-img-main" loading="lazy">
+                    <div class="about-img-badge">
+                        <span class="years">10+</span>
+                        <span class="years-text">Years of<br>Excellence</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+                <span class="section-badge">✦ Our Journey</span>
+                <h2 class="section-title">The <span>Smily Photography</span> Story</h2>
+                <div class="section-divider">
+                    <div class="line"></div><div class="diamond"></div><div class="line"></div>
+                </div>
+                <p class="section-desc mb-3">
+                    Founded in 2015 in the heart of Madurai, Smily Photography began as a one-man passion project — a dream to transform ordinary wedding moments into extraordinary timeless art.
+                </p>
+                <p class="section-desc mb-3">
+                    Today, we are a celebrated team of 15+ passionate creative professionals — photographers, cinematographers, drone pilots, and editors — united by a single purpose: to create memories that move people to tears of joy.
+                </p>
+                <p class="section-desc">
+                    Our work has taken us across Tamil Nadu, from the majestic temples of Madurai to the misty hills of Kodaikanal, from bustling Chennai mandapams to intimate beach ceremonies. Every location. Every emotion. Every moment. Captured beautifully.
+                </p>
+                <div class="mt-4 d-flex gap-3 flex-wrap">
+                    <a href="gallery.html" class="btn-gold"><i class="fas fa-images me-2"></i> View Our Gallery</a>
+                    <a href="contact.html" class="btn-outline-gold" style="color: var(--dark); border-color: var(--gold);"><i class="fas fa-phone me-2"></i> Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     MISSION & VISION
+     ============================================================ -->
+<section style="padding: 4rem 0; background: var(--off-white);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ What Drives Us</span>
+            <h2 class="section-title">Our <span>Mission & Vision</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="50">
+                <div class="counter-card h-100 p-4" style="text-align:left;">
+                    <div style="width:60px; height:60px; background: var(--gradient-gold); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem;">
+                        <i class="fas fa-bullseye" style="color: var(--dark); font-size:1.4rem;"></i>
+                    </div>
+                    <h3 style="font-family: var(--font-display); color: var(--dark); font-size: 1.3rem; margin-bottom: 0.75rem;">Our Mission</h3>
+                    <p style="color: var(--text-body); font-size: 0.9rem; line-height: 1.8;">To deliver world-class photography and videography that preserves the most precious moments of your life with authenticity, artistry, and unwavering dedication.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="counter-card h-100 p-4" style="text-align:left;">
+                    <div style="width:60px; height:60px; background: var(--gradient-gold); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem;">
+                        <i class="fas fa-eye" style="color: var(--dark); font-size:1.4rem;"></i>
+                    </div>
+                    <h3 style="font-family: var(--font-display); color: var(--dark); font-size: 1.3rem; margin-bottom: 0.75rem;">Our Vision</h3>
+                    <p style="color: var(--text-body); font-size: 0.9rem; line-height: 1.8;">To be South India's most trusted and innovative photography studio — setting new standards in wedding photography, cinematic storytelling, and creative excellence.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+                <div class="counter-card h-100 p-4" style="text-align:left;">
+                    <div style="width:60px; height:60px; background: var(--gradient-gold); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem;">
+                        <i class="fas fa-heart" style="color: var(--dark); font-size:1.4rem;"></i>
+                    </div>
+                    <h3 style="font-family: var(--font-display); color: var(--dark); font-size: 1.3rem; margin-bottom: 0.75rem;">Our Values</h3>
+                    <p style="color: var(--text-body); font-size: 0.9rem; line-height: 1.8;">Passion-driven creativity, client-first service, artistic integrity, continuous innovation, and building genuine relationships with every family we serve.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     TEAM SECTION
+     ============================================================ -->
+<section style="padding: 5rem 0; background: var(--dark);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge" style="color: var(--gold-light); background: rgba(200,155,60,0.12);">✦ Meet the Team</span>
+            <h2 class="section-title" style="color: var(--white);">The Creative <span>Minds Behind</span> the Lens</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <!-- Team Card 1 -->
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="service-card text-center p-4">
+                    <div style="width:90px; height:90px; background: linear-gradient(135deg, #C89B3C, #E8C068); border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 1rem; font-size:2.5rem; color: var(--dark);">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 style="font-family: var(--font-display); color: var(--white); font-size: 1.1rem; margin-bottom: 0.25rem;">Rajan Kumar</h4>
+                    <div style="color: var(--gold); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; margin-bottom: 0.75rem;">Lead Photographer</div>
+                    <p style="color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.7;">10+ years of wedding photography experience. Specializes in candid and cinematic photography.</p>
+                    <div class="footer-social justify-content-center mt-3" style="display:flex; gap:0.5rem;">
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Team Card 2 -->
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-card text-center p-4">
+                    <div style="width:90px; height:90px; background: linear-gradient(135deg, #E11D48, #BE123C); border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 1rem; font-size:2.5rem; color: #fff;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 style="font-family: var(--font-display); color: var(--white); font-size: 1.1rem; margin-bottom: 0.25rem;">Priya Lakshmi</h4>
+                    <div style="color: var(--gold); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; margin-bottom: 0.75rem;">Senior Photographer</div>
+                    <p style="color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.7;">Specialist in bridal portraits and emotional storytelling. Expert in natural light photography.</p>
+                    <div class="footer-social justify-content-center mt-3" style="display:flex; gap:0.5rem;">
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Team Card 3 -->
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="service-card text-center p-4">
+                    <div style="width:90px; height:90px; background: linear-gradient(135deg, #7C3AED, #4C1D95); border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 1rem; font-size:2.5rem; color: #fff;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 style="font-family: var(--font-display); color: var(--white); font-size: 1.1rem; margin-bottom: 0.25rem;">Vijay Anand</h4>
+                    <div style="color: var(--gold); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; margin-bottom: 0.75rem;">Cinematographer</div>
+                    <p style="color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.7;">Cinematic wedding filmmaker with a talent for creating emotionally powerful video stories.</p>
+                    <div class="footer-social justify-content-center mt-3" style="display:flex; gap:0.5rem;">
+                        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Team Card 4 -->
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-card text-center p-4">
+                    <div style="width:90px; height:90px; background: linear-gradient(135deg, #059669, #064E3B); border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 1rem; font-size:2.5rem; color: #fff;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 style="font-family: var(--font-display); color: var(--white); font-size: 1.1rem; margin-bottom: 0.25rem;">Arun Selvam</h4>
+                    <div style="color: var(--gold); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; margin-bottom: 0.75rem;">Drone Pilot & Editor</div>
+                    <p style="color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.7;">Licensed drone pilot and post-production expert delivering stunning aerial perspectives.</p>
+                    <div class="footer-social justify-content-center mt-3" style="display:flex; gap:0.5rem;">
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ACHIEVEMENTS
+     ============================================================ -->
+<section style="padding: 5rem 0; background: var(--off-white);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ Our Milestones</span>
+            <h2 class="section-title">Numbers That <span>Tell Our Story</span></h2>
+        </div>
+        <div class="counter-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="counter-card">
+                <div class="counter-number"><span data-count="500" data-suffix="+">0+</span></div>
+                <div class="counter-label">Happy Couples</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number"><span data-count="1200" data-suffix="+">0+</span></div>
+                <div class="counter-label">Events Completed</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number"><span data-count="10" data-suffix="+">0+</span></div>
+                <div class="counter-label">Years Experience</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number"><span data-count="100" data-suffix="%">0%</span></div>
+                <div class="counter-label">Client Satisfaction</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding: 5rem 0; position: relative; overflow: hidden;">
+    <div class="cta-bg" style="background-image: url('images/hero2.jpg');"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-content container" data-aos="zoom-in">
+        <h2 class="cta-title">Let's Create Your <span>Perfect Story Together</span></h2>
+        <p class="cta-desc">Book a free consultation with our photography team today.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="#" class="btn-gold" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-calendar-heart"></i> Book Now</a>
+            <a href="tel:+919876543210" class="btn-outline-gold" style="color: var(--white);"><i class="fas fa-phone"></i> Call Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand"><i class="fas fa-camera-retro me-2"></i>Smily Photography</div>
+                <p class="footer-desc">Madurai's premier wedding photography and videography studio, capturing every beautiful moment with passion and artistry since 2015.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919876543210" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="packages.html"><i class="fas fa-chevron-right"></i> Packages</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Services</h4>
+                <ul class="footer-links">
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Wedding Photography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Videography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Pre-Wedding Shoot</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Drone Photography</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Baby Shoot</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-heading">Contact Info</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Anna Nagar, Madurai, Tamil Nadu – 625 020</span></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i><span><a href="tel:+919876543210" style="color: inherit;">+91 9876543210</a></span></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i><span><a href="mailto:info@smilyphotography.com" style="color: inherit;">info@smilyphotography.com</a></span></div>
+                <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Monday – Sunday: 9 AM – 9 PM</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© 2026 <span>Smily Photography</span>. All Rights Reserved.</span>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="floating-buttons">
+    <a href="https://wa.me/919876543210" class="float-btn float-whatsapp" target="_blank" title="WhatsApp">
+        <div class="pulse-ring" style="background: rgba(37,211,102,0.3);"></div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+919876543210" class="float-btn float-call" title="Call Now"><i class="fas fa-phone"></i></a>
+    <button class="float-btn float-top" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

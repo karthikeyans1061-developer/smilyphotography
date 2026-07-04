@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smily Photography Gallery – Browse our stunning portfolio of wedding, engagement, pre-wedding, baby shoot, birthday, and drone photography in Madurai, Tamil Nadu.">
+    <meta name="keywords" content="photography gallery, wedding photos Madurai, engagement photos, pre-wedding shoot gallery, baby photography, drone photography portfolio">
+    <title>Gallery | Smily Photography – Wedding & Events Portfolio Madurai</title>
+    <link rel="icon" type="image/png" href="images/gallery2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .gallery-grid-full { columns: 4; column-gap: 1rem; }
+        @media(max-width:992px){ .gallery-grid-full { columns: 3; } }
+        @media(max-width:768px){ .gallery-grid-full { columns: 2; } }
+        @media(max-width:480px){ .gallery-grid-full { columns: 1; } }
+    </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">📷 Smily Photography</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox-overlay" class="lightbox-overlay">
+    <button class="lightbox-close"><i class="fas fa-times"></i></button>
+    <button class="lightbox-nav lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+    <img src="" alt="Gallery image" class="lightbox-img">
+    <button class="lightbox-nav lightbox-next"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 1rem; overflow: hidden; border: 1px solid rgba(200,155,60,0.2);">
+            <div class="modal-header" style="background: var(--dark); border-bottom: 1px solid rgba(200,155,60,0.2); padding: 1.5rem 2rem;">
+                <h5 class="modal-title" style="font-family: var(--font-display); color: var(--gold); font-size: 1.4rem;"><i class="fas fa-calendar-heart me-2"></i>Book Your Event</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="padding: 2rem; background: #fff;">
+                <form>
+                    <div class="form-group"><label class="form-label-custom">Your Name *</label><input type="text" class="form-control-custom" placeholder="Full name" required></div>
+                    <div class="row g-3">
+                        <div class="col-6"><div class="form-group"><label class="form-label-custom">Phone *</label><input type="tel" class="form-control-custom" placeholder="+91" required></div></div>
+                        <div class="col-6"><div class="form-group"><label class="form-label-custom">Event Date *</label><input type="date" class="form-control-custom" required></div></div>
+                    </div>
+                    <div class="form-group"><label class="form-label-custom">Package</label><select class="form-control-custom"><option>Select Package</option><option>Silver – ₹25,000</option><option>Gold – ₹50,000</option><option>Platinum – ₹90,000</option></select></div>
+                    <button type="submit" class="btn-gold w-100 justify-content-center mt-2"><i class="fas fa-paper-plane"></i> Send Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav id="main-navbar" class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+            <i class="fas fa-camera-retro"></i>
+            <div>Smily Photography<span>Wedding & Events</span></div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link-custom active" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="packages.html">Packages</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="index.html#testimonials">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link-custom" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 navbar-buttons">
+                <a href="tel:+919876543210" class="nav-link btn-call"><i class="fas fa-phone me-1"></i> Call Now</a>
+                <a href="#" class="nav-link btn-book-nav" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-calendar-check me-1"></i> Book Now</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero" style="position: relative;">
+    <div style="position: absolute; inset: 0; background-image: url('images/gallery1.jpg'); background-size: cover; background-position: center; filter: blur(1px);"></div>
+    <div style="position: absolute; inset: 0; background: rgba(17,24,39,0.8);"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="section-badge" style="color: var(--gold-light); background: rgba(200,155,60,0.12);">✦ Our Portfolio</div>
+        <h1 class="page-hero-title mt-2">Photography <span>Gallery</span></h1>
+        <div class="breadcrumb-custom mt-2">
+            <a href="index.html">Home</a>
+            <span class="sep"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></span>
+            <span>Gallery</span>
+        </div>
+    </div>
+</div>
+
+<!-- Gallery Section -->
+<section style="padding: 5rem 0; background: var(--white);">
+    <div class="container-fluid" style="max-width: 1400px; padding: 0 2rem;">
+
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">✦ All Categories</span>
+            <h2 class="section-title">Our <span>Photography Portfolio</span></h2>
+            <div class="section-divider justify-content-center">
+                <div class="line"></div><div class="diamond"></div><div class="line"></div>
+            </div>
+            <p class="section-desc mx-auto">Every photo tells a story — browse our complete portfolio across all photography categories.</p>
+        </div>
+
+        <!-- Filter -->
+        <div class="gallery-filter mb-5" data-aos="fade-up" data-aos-delay="100">
+            <button class="filter-btn active" data-filter="all">All Photos</button>
+            <button class="filter-btn" data-filter="wedding">Wedding</button>
+            <button class="filter-btn" data-filter="engagement">Engagement</button>
+            <button class="filter-btn" data-filter="reception">Reception</button>
+            <button class="filter-btn" data-filter="prewedding">Pre-Wedding</button>
+            <button class="filter-btn" data-filter="baby">Baby Shoot</button>
+            <button class="filter-btn" data-filter="birthday">Birthday</button>
+            <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+            <button class="filter-btn" data-filter="drone">Drone</button>
+        </div>
+
+        <!-- Full Gallery Grid -->
+        <div class="gallery-grid-full" data-aos="fade-up" data-aos-delay="150">
+
+            <!-- Real photos -->
+            <div class="gallery-item" data-category="wedding">
+                <img src="images/gallery1.jpg" alt="Wedding ceremony garland exchange" data-lightbox data-src="images/gallery1.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-expand-alt"></i></div>
+                    <span class="gallery-item-label"><i class="fas fa-tag me-1" style="font-size:0.7rem;"></i>Wedding</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="wedding" style="margin-top:1rem;">
+                <img src="images/gallery2.jpg" alt="Bridal portrait" data-lightbox data-src="images/gallery2.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-expand-alt"></i></div>
+                    <span class="gallery-item-label"><i class="fas fa-tag me-1" style="font-size:0.7rem;"></i>Bridal Portrait</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="prewedding">
+                <img src="images/hero3.jpg" alt="Pre-wedding outdoor shoot" data-lightbox data-src="images/hero3.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-expand-alt"></i></div>
+                    <span class="gallery-item-label"><i class="fas fa-tag me-1" style="font-size:0.7rem;"></i>Pre-Wedding</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="wedding" style="margin-top:0.5rem;">
+                <img src="images/hero1.jpg" alt="Grand wedding venue" data-lightbox data-src="images/hero1.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-expand-alt"></i></div>
+                    <span class="gallery-item-label"><i class="fas fa-tag me-1" style="font-size:0.7rem;"></i>Grand Wedding</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="wedding">
+                <img src="images/hero2.jpg" alt="Bridal ceremony" data-lightbox data-src="images/hero2.jpg" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <div class="zoom-icon"><i class="fas fa-expand-alt"></i></div>
+                    <span class="gallery-item-label"><i class="fas fa-tag me-1" style="font-size:0.7rem;"></i>Ceremony</span>
+                </div>
+            </div>
+
+            <!-- Gradient Placeholders - Engagement -->
+            <div class="gallery-placeholder" data-category="engagement" style="margin-top:0.5rem;">
+                <div style="background: linear-gradient(135deg, #E11D48 0%, #9F1239 60%, #881337 100%); height: 280px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer; transition: transform 0.4s ease;">
+                    <i class="fas fa-gem" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Ring Ceremony</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Engagement</span></div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="engagement" style="margin-top:1rem;">
+                <div style="background: linear-gradient(135deg, #DB2777 0%, #BE185D 100%); height: 200px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-heart" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Couple Portraits</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Engagement</span></div>
+            </div>
+
+            <!-- Baby Shoot -->
+            <div class="gallery-placeholder" data-category="baby">
+                <div style="background: linear-gradient(135deg, #F9A8D4 0%, #EC4899 60%, #BE185D 100%); height: 240px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-baby" style="font-size: 3rem; color:rgba(255,255,255,0.95);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Newborn Shoot</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Baby Shoot</span></div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="baby" style="margin-top:1rem;">
+                <div style="background: linear-gradient(135deg, #FBCFE8 0%, #F9A8D4 60%, #EC4899 100%); height: 180px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-child" style="font-size: 3rem; color:rgba(200,70,150,0.9);"></i>
+                    <span style="color: #BE185D; font-size:0.9rem; font-weight:700;">1st Birthday Shoot</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Baby Shoot</span></div>
+            </div>
+
+            <!-- Birthday -->
+            <div class="gallery-placeholder" data-category="birthday" style="margin-top:0.5rem;">
+                <div style="background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 60%, #4C1D95 100%); height: 260px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-birthday-cake" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Birthday Celebration</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Birthday Event</span></div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="birthday">
+                <div style="background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%); height: 200px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-glass-cheers" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Kids Birthday Party</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Birthday</span></div>
+            </div>
+
+            <!-- Reception -->
+            <div class="gallery-placeholder" data-category="reception">
+                <div style="background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 60%, #0369A1 100%); height: 250px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-champagne-glasses" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Reception Night</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Reception</span></div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="reception" style="margin-top:0.75rem;">
+                <div style="background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%); height: 200px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-music" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Dance Floor</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Reception</span></div>
+            </div>
+
+            <!-- Outdoor / Pre-wedding -->
+            <div class="gallery-placeholder" data-category="outdoor">
+                <div style="background: linear-gradient(135deg, #C89B3C 0%, #8B6914 60%, #6B4F10 100%); height: 220px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-mountain-sun" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Outdoor Shoot</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Outdoor</span></div>
+            </div>
+
+            <!-- Drone -->
+            <div class="gallery-placeholder" data-category="drone" style="margin-top:0.5rem;">
+                <div style="background: linear-gradient(135deg, #059669 0%, #047857 60%, #064E3B 100%); height: 230px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-helicopter" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Aerial Drone View</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Drone</span></div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="drone">
+                <div style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); height: 180px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-map" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Venue Aerial Shot</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Drone</span></div>
+            </div>
+
+            <!-- More wedding -->
+            <div class="gallery-placeholder" data-category="wedding">
+                <div style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 60%, #B45309 100%); height: 260px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-rings-wedding" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Wedding Rituals</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Wedding</span></div>
+            </div>
+
+            <div class="gallery-placeholder" data-category="outdoor" style="margin-top:0.5rem;">
+                <div style="background: linear-gradient(135deg, #DC8A1A 0%, #A05C10 100%); height: 200px; border-radius: 8px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; cursor:pointer;">
+                    <i class="fas fa-sun" style="font-size: 3rem; color:rgba(255,255,255,0.9);"></i>
+                    <span style="color:#fff; font-size:0.9rem; font-weight:600;">Golden Hour</span>
+                </div>
+                <div class="gallery-item-overlay" style="border-radius:8px;"><div class="zoom-icon"><i class="fas fa-expand-alt"></i></div><span class="gallery-item-label">Outdoor</span></div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-5" data-aos="fade-up">
+            <p style="font-family: var(--font-display); font-size: 1.2rem; color: var(--dark); margin-bottom: 1.5rem;">
+                Love what you see? Let's capture <em style="color: var(--gold-dark);">your story</em> next!
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="#" class="btn-gold" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    <i class="fas fa-calendar-heart me-2"></i>Book a Session
+                </a>
+                <a href="packages.html" class="btn-outline-gold" style="color: var(--dark); border-color: var(--gold);">
+                    <i class="fas fa-tag me-2"></i>View Packages
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand"><i class="fas fa-camera-retro me-2"></i>Smily Photography</div>
+                <p class="footer-desc">Madurai's premier wedding photography and videography studio, capturing every beautiful moment with passion and artistry since 2015.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919876543210" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="packages.html"><i class="fas fa-chevron-right"></i> Packages</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h4 class="footer-heading">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Wedding</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Engagement</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Pre-Wedding</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Baby Shoot</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Birthday</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-heading">Contact</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Anna Nagar, Madurai, TN – 625 020</span></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i><span><a href="tel:+919876543210" style="color:inherit;">+91 9876543210</a></span></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i><span><a href="mailto:info@smilyphotography.com" style="color:inherit;">info@smilyphotography.com</a></span></div>
+                <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Mon – Sun: 9 AM – 9 PM</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 <span>Smily Photography</span>. All Rights Reserved.</span></div>
+    </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="floating-buttons">
+    <a href="https://wa.me/919876543210" class="float-btn float-whatsapp" target="_blank" title="WhatsApp">
+        <div class="pulse-ring" style="background: rgba(37,211,102,0.3);"></div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+919876543210" class="float-btn float-call" title="Call"><i class="fas fa-phone"></i></a>
+    <button class="float-btn float-top" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
